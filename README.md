@@ -63,10 +63,101 @@ The application consists of four main services:
 
 ### Prerequisites
 
-- **Docker & Docker Compose**: For local development
-- **Kubernetes**: For production deployment (Minikube, K3s, or full cluster)
-- **Helm 3.x**: For Helm-based deployment
-- **kubectl**: For Kubernetes management
+For the manual local setup used here, install:
+
+- **Java 21**
+- **Maven**
+- **Node.js 24+**
+- **npm**
+- **Python 3.12**
+
+Docker is not required for this setup.
+
+### Manual Local Setup Without Docker
+
+This is the setup used to run only:
+
+- **Frontend**
+- **Backend**
+- **Model**
+
+The **database is intentionally kept disabled** so the application loads in a degraded state where:
+
+- Frontend is online
+- Backend is online
+- Model is online
+- Database is offline
+
+That matches the expected UI status bar behavior.
+
+#### Step 1: Clone the repository
+
+```bash
+git clone https://github.com/adithyagarapati/movie-analyzer.git
+cd movie-analyzer
+```
+
+#### Step 2: Prepare the model service
+
+Create a Python virtual environment and install the model dependencies:
+
+```bash
+python3 -m venv model/myenv
+model/myenv/bin/pip install -r model/requirements.txt
+```
+
+#### Step 3: Build the backend
+
+Build the Spring Boot jar manually:
+
+```bash
+cd backend
+mvn -DskipTests package
+cd ..
+```
+
+#### Step 4: Start the services without Docker
+
+Use the helper script:
+
+```bash
+chmod +x start-local-no-db.sh stop-local.sh
+./start-local-no-db.sh
+```
+
+This starts:
+
+- Frontend on `http://localhost:3000`
+- Backend on `http://localhost:8080`
+- Model on `http://localhost:5000`
+
+It also starts the backend with the database disabled, so the frontend can still load even though review storage is unavailable.
+
+#### Step 5: Open the application
+
+If you are on the server:
+
+- `http://localhost:3000`
+
+If you are opening it from another machine:
+
+- `http://<server-public-ip>:3000`
+
+If the page does not open from another machine, allow inbound **TCP port 3000** in your server firewall or cloud security group.
+
+#### Step 6: Stop the local services
+
+```bash
+./stop-local.sh
+```
+
+### What Was Changed For This Mode
+
+To support this manual local run:
+
+- The backend was updated to support a database-disabled mode using `APP_DATABASE_ENABLED=false`
+- A local startup helper script was added: `start-local-no-db.sh`
+- A local stop helper script was added: `stop-local.sh`
 
 ### Local Development with Docker Compose
 

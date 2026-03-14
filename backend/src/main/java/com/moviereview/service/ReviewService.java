@@ -4,6 +4,8 @@ import com.moviereview.entity.Review;
 import com.moviereview.repository.ReviewRepository;
 import com.moviereview.service.ModelServerService.SentimentResult;
 import com.moviereview.service.ModelServerService.ModelServerException;
+import jakarta.annotation.PostConstruct;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Service;
@@ -21,7 +23,16 @@ public class ReviewService {
     @Autowired
     private ModelServerService modelServerService;
 
-    private boolean databaseConnected = true; // Default to true - only disable through admin for failure simulation
+    @Value("${app.database.enabled:true}")
+    private boolean databaseEnabled;
+
+    private boolean databaseConnected = true;
+
+    @PostConstruct
+    public void initializeDatabaseMode() {
+        databaseConnected = databaseEnabled;
+        System.out.println("🗄️ Database mode: " + (databaseConnected ? "ENABLED" : "DISABLED"));
+    }
 
     /**
      * Get all reviews for a movie

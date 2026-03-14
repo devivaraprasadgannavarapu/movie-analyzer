@@ -486,7 +486,9 @@ function App() {
         {/* Main Content */}
         <div className="main-content">
           {/* Header Banner */}
-          <HeaderBanner />
+          <div className="hero-shell">
+            <HeaderBanner />
+          </div>
 
           {/* Main Content Area */}
           {loading ? (
@@ -513,29 +515,25 @@ function App() {
           ) : (
             // Movie Grid View
             <>
-              <div style={{ 
-                marginBottom: '2rem',
-                textAlign: 'center'
-              }}>
-                <h2 style={{ 
-                  color: 'white', 
-                  marginBottom: '0.5rem',
-                  textShadow: '2px 2px 4px rgba(0,0,0,0.3)'
-                }}>
+              <div className="homepage-intro">
+                <h2 className="homepage-title">
                   Choose a Movie to Review
                 </h2>
-                <p style={{ color: 'rgba(255, 255, 255, 0.9)' }}>
+                <p className="homepage-subtitle">
                   Click on any movie to view details and write reviews
                 </p>
               </div>
-              
-              <MovieGrid 
-                movies={MOVIES}
-                onMovieSelect={handleMovieSelect}
-              />
 
-              {/* Latest Reviews Section */}
-              <LatestReviews latestReviews={latestReviews} />
+              <div className="grid-shell">
+                <MovieGrid 
+                  movies={MOVIES}
+                  onMovieSelect={handleMovieSelect}
+                />
+              </div>
+
+              <div className="reviews-shell">
+                <LatestReviews latestReviews={latestReviews} />
+              </div>
             </>
           )}
         </div>
